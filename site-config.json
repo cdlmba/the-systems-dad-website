@@ -4,9 +4,9 @@
         "contact_email": "chris@christopherlynnsystems.com",
         "cls_brand_name": "Christopher Lynn Systems",
         "tsd_brand_name": "The Systems Dad",
-        "mr_brand_name": "MarginReset",
-        "mr_domain": "marginreset.com",
-        "mr_tagline": "The system for the 25 minutes that matter most.",
+        "mr_brand_name": "The Systems Dad",
+        "mr_domain": "thesystemsdad.com",
+        "mr_tagline": "Merged into The Systems Dad as of Nov 2026.",
         "cls_booking_price": "$250",
         "install_price": "$2,800",
         "automations_price": "$4,500 - $6,500",
@@ -85,7 +85,6 @@
         "description": "Direct contact line for technical leaders, directors, and executives. Inquire about portfolio operations consulting and architecture reviews.",
         "slug": "contact"
     },
-
     "about.html": {
         "title": "About the Systems Dad | Simple Routines for Busy Dads",
         "description": "Why professional organization belongs at home. Rebuilding time for what matters most.",
@@ -186,7 +185,6 @@
         "description": "Stop being a ghost at the dinner table. A simple routine to leave work at your desk and shut the work brain off before dinner.",
         "slug": "450-firebreak"
     },
-
     "_tsd/about.html": {
         "title": "About the Systems Dad | Simple Routines for Busy Dads",
         "description": "Why professional organization belongs at home. Rebuilding time for what matters most.",
@@ -205,7 +203,7 @@
         "og_image": "tsd-audit-hero.jpg"
     },
     "_tsd/home-reset.html": {
-        "title": "5-Day Dad Systems Reset — Win at Home | The Systems Dad",
+        "title": "5-Day Dad Systems Reset \u2014 Win at Home | The Systems Dad",
         "description": "Reclaim your presence and stop being the family search engine. Join the 5-Day Reset for dads who want to win at home.",
         "slug": "home-reset"
     },
@@ -290,8 +288,8 @@
         "slug": "shop"
     },
     "_tsd/lab.html": {
-        "title": "1:1 Coaching with Christopher Lynn | The Systems Dad",
-        "description": "1:1 coaching for busy professionals who want to get their home running as smoothly as their workday.",
+        "title": "Group Coaching for Busy Dads | The Systems Dad",
+        "description": "Small-group coaching and weekly accountability for dads who manage chaos at work and want to be completely off the clock by dinner.",
         "slug": "lab"
     },
     "_tsd/services.html": {
@@ -312,7 +310,7 @@
         "og_image": "ChristopherLynnHeadshot_v2.jpg"
     },
     "_tsd/real-talk-tuesday.html": {
-        "title": "Real Talk Tuesday — The Weekly Note for Dads",
+        "title": "Real Talk Tuesday \u2014 The Weekly Note for Dads",
         "description": "One honest moment. One simple routine. One step you can take before Friday. Read by 1,000+ dads.",
         "slug": "real-talk-tuesday"
     },
@@ -349,7 +347,7 @@
         "slug": "implementation-bridge"
     },
     "_tsd/stewardship-briefing.html": {
-        "title": "The Home Systems Briefing — Weekly Note for Dads",
+        "title": "The Home Systems Briefing \u2014 Weekly Note for Dads",
         "description": "One honest moment. One simple routine. One step you can take before Friday.",
         "slug": "stewardship-briefing",
         "og_image": "HeadshotThumbnail.png"
@@ -362,73 +360,73 @@
         "template": "work-brain-reset.template.html"
     },
     "_mr/index.html": {
-        "title": "Physically home by 5:15. Mentally still at work? | MarginReset",
+        "title": "Physically home by 5:15. Mentally still at work? | The Systems Dad",
         "description": "Stop being a ghost at the dinner table. The 10-minute transition protocol to walk through the front door actually present.",
         "slug": "",
         "og_image": "HeadshotThumbnail.png"
     },
     "_mr/playbook.html": {
-        "title": "The MarginReset Playbook — The 4:50 Protocol | MarginReset",
+        "title": "The The Systems Dad Playbook \u2014 The 4:50 Protocol | The Systems Dad",
         "description": "Shut the work-brain off. The mechanical shutdown protocol for the 25 minutes between closing your laptop and walking through the front door.",
         "slug": "playbook",
         "og_image": "HeadshotThumbnail.png"
     },
     "_mr/about.html": {
-        "title": "My Story — From Ghost Dad to Present Father | MarginReset",
+        "title": "My Story \u2014 From Ghost Dad to Present Father | The Systems Dad",
         "description": "How a Senior Technical Program Manager stopped losing the 4:50 to 5:15 window and engineered a way to be actually home for dinner.",
         "slug": "about",
         "og_image": "HeadshotThumbnail.png"
     },
     "_mr/problem.html": {
-        "title": "Why Your Brain Won't Shut Off After Work | MarginReset",
-        "description": "Your body walked through the front door. Your brain didn't. Here's what's actually happening — and how to fix it in 10 minutes.",
+        "title": "Why Your Brain Won't Shut Off After Work | The Systems Dad",
+        "description": "Your body walked through the front door. Your brain didn't. Here's what's actually happening \u2014 and how to fix it in 10 minutes.",
         "slug": "problem",
         "og_image": "HeadshotThumbnail.png"
     },
     "_mr/audit.html": {
-        "title": "The Margin Audit™ | Stop Being a Ghost Dad",
+        "title": "The Margin Audit\u2122 | Stop Being a Ghost Dad",
         "description": "Measure your work residue and identify where you are leaking family time.",
         "slug": "audit",
         "og_image": "tsd-audit-hero.jpg"
     },
     "_mr/brief.html": {
-        "title": "The Margin Briefing — Reclaim Your Presence | MarginReset",
+        "title": "The Margin Briefing \u2014 Reclaim Your Presence | The Systems Dad",
         "description": "The weekly professional briefing for high-performance operators. Reclaiming your dinner table from the coordination tax of work stress.",
         "slug": "brief",
         "og_image": "HeadshotThumbnail.png"
     },
     "_mr/blog.html": {
-        "title": "Stories from the Front Door | MarginReset Blog",
+        "title": "Stories from the Front Door | The Systems Dad Blog",
         "description": "Weekly experiments and case studies from executive dads who are reclaiming their presence.",
         "slug": "blog",
         "og_image": "HeadshotThumbnail.png"
     },
     "_mr/reset.html": {
-        "title": "The DFY Home System for Dads in Active Overwhelm | MarginReset",
+        "title": "The DFY Home System for Dads in Active Overwhelm | The Systems Dad",
         "description": "A plug-and-play home operating system to stop work bleeding into dinner and win back your weekends.",
         "slug": "reset",
         "og_image": "ghost_at_dinner_table_1774490562808.png"
     },
     "_mr/residue-audit.html": {
-        "title": "The Work Residue Audit — How Much Is Work Following You Home? | MarginReset",
+        "title": "The Work Residue Audit \u2014 How Much Is Work Following You Home? | The Systems Dad",
         "description": "7 questions. 90 seconds. Find out exactly where your mental margin is leaking and get your personalized reset plan.",
         "slug": "residue-audit",
         "og_image": "HeadshotThumbnail.png"
     },
     "_mr/margin-reset-system.html": {
-        "title": "The Margin Reset Playbook | MarginReset",
+        "title": "The Margin Reset Playbook | The Systems Dad",
         "description": "Operational gear for the 25 minutes between work and home. Not a course. The $147 exact system to stop work from following you through the front door.",
         "slug": "margin-reset-system",
         "og_image": "HeadshotThumbnail.png"
     },
     "_mr/ghost-dad-scan.html": {
-        "title": "The Ghost Dad Scan — Are you physically there, but mentally gone? | MarginReset",
+        "title": "The Ghost Dad Scan \u2014 Are you physically there, but mentally gone? | The Systems Dad",
         "description": "5 questions. 60 seconds. An honest assessment of your true presence at home and the specific protocol to fix Ghost Dad Syndrome.",
         "slug": "ghost-dad-scan",
         "og_image": "ghost_at_dinner_table_1774490562808.png"
     },
     "_mr/450-diagnostic.html": {
-        "title": "The 4:50 Diagnostic — Where is your transition breaking down? | MarginReset",
+        "title": "The 4:50 Diagnostic \u2014 Where is your transition breaking down? | The Systems Dad",
         "description": "4 questions to diagnose exactly where your 4:50 PM transition window is failing, and how to build the shutdown machine.",
         "slug": "450-diagnostic",
         "og_image": "HeadshotThumbnail.png"
@@ -448,11 +446,6 @@
         "description": "Legal disclaimer for Christopher Lynn Systems, LLC.",
         "slug": "disclaimer"
     },
-    "_tsd/lab.html": {
-        "title": "Group Coaching for Busy Dads | The Systems Dad",
-        "description": "Small-group coaching and weekly accountability for dads who manage chaos at work and want to be completely off the clock by dinner.",
-        "slug": "lab"
-    },
     "_tsd/privacy.html": {
         "title": "Privacy Policy | The Systems Dad",
         "description": "Privacy policy for The Systems Dad.",
@@ -469,18 +462,18 @@
         "slug": "disclaimer"
     },
     "_mr/privacy.html": {
-        "title": "Privacy Policy | MarginReset",
-        "description": "Privacy policy for MarginReset.",
+        "title": "Privacy Policy | The Systems Dad",
+        "description": "Privacy policy for The Systems Dad.",
         "slug": "privacy"
     },
     "_mr/terms.html": {
-        "title": "Terms of Service | MarginReset",
-        "description": "Terms of service for MarginReset.",
+        "title": "Terms of Service | The Systems Dad",
+        "description": "Terms of service for The Systems Dad.",
         "slug": "terms"
     },
     "_mr/disclaimer.html": {
-        "title": "Disclaimer | MarginReset",
-        "description": "Legal disclaimer for MarginReset.",
+        "title": "Disclaimer | The Systems Dad",
+        "description": "Legal disclaimer for The Systems Dad.",
         "slug": "disclaimer"
     }
 }

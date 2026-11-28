@@ -152,7 +152,7 @@ function showMarginResetInviteModal(variant) {
                 <h2 style="font-size: 2.5rem; color: #fff; margin-bottom: 1.5rem; line-height: 1.1; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 900;">The 25 Minutes <br>That Matter.</h2>
                 
                 <p style="color: #94a3b8; font-size: 1.1rem; line-height: 1.6; margin-bottom: 2.5rem; font-family: 'Montserrat', sans-serif;">
-                    The **MarginReset Kit** is currently in restricted deployment. We are synchronizing the final protocols for the $97 Gear launch.
+                    The starter kit is currently in restricted deployment. We are synchronizing the final protocols for the $97 Gear launch.
                     <br><br>
                     Secure your spot in the **Beta Wave** tonight. You'll get the 'Shutdown Protocol' immediately and a 40% discount on the full kit at launch.
                 </p>
