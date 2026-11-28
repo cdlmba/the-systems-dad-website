@@ -11,6 +11,7 @@
 /936 /#start 301
 /architect /#start 301
 /architecture-audit /services 301
+/audit /carryover-audit 301
 /called /#start 301
 /dad-mode-kit /#start 301
 /digital-sabbath-audit /services 301
@@ -39,7 +40,7 @@
 /reset-day4 /services 301
 /reset-day5 /services 301
 /reset-hub /services 301
-/residue-audit /services 301
+/residue-audit /carryover-audit 301
 /speaking /#start 301
 /steward /#start 301
 /stewardship-briefing /field-notes 301
