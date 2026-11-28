@@ -106,6 +106,16 @@
         "description": "The high-authority diagnostic for technical leaders. Measure your operational floor and domestic ceiling in under 3 minutes.",
         "slug": "total-stewardship-audit"
     },
+    "carryover-audit.html": {
+        "title": "The Carryover Audit | The Systems Dad",
+        "description": "A 1-minute check for dads who win at work but bring the office through the front door. Find out how much work carryover is running your house.",
+        "slug": "carryover-audit"
+    },
+    "_tsd/carryover-audit.html": {
+        "title": "The Carryover Audit | The Systems Dad",
+        "description": "A 1-minute check for dads who win at work but bring the office through the front door. Find out how much work carryover is running your house.",
+        "slug": "carryover-audit"
+    },
     "resources.html": {
         "title": "Resources & Toolkits for Technical Leaders | Christopher Lynn Systems",
         "description": "Downloadable frameworks, prompt kits, and manuals to help you build AI-enabled systems.",
