@@ -16,7 +16,7 @@ Canonical website repository for **The Systems Dad** (`thesystemsdad.com`), the 
 ├── .agents/                 # Cursor & Antigravity skills, rules, and voice SSOT
 ├── _posts/                  # Markdown source files for blog & essays
 ├── agile-at-home/           # Agile at Home interactive modules & resources
-├── artifacts/               # Canonical one-pager artifacts (e.g. tsd-onepager.html)
+├── artifacts/               # Homepage snapshot copied into vault_tsd/index.html on build
 ├── blog/                    # Compiled blog & essay static pages
 ├── components/              # HTML & Markdown components (tsd & shared)
 ├── images/                  # Core brand imagery, hero graphics, headshots, PDFs
