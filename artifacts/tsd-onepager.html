@@ -483,11 +483,26 @@
       box-shadow: var(--shadow);
     }
 
+    .media-card:has([data-active="true"]):hover {
+      transform: none;
+    }
+
     .media-thumb {
       position: relative;
+      width: 100%;
       aspect-ratio: 16 / 9;
       background: #141715;
       overflow: hidden;
+    }
+
+    .media-embed--spotify-episode {
+      aspect-ratio: auto;
+      height: 232px;
+    }
+
+    .media-embed--spotify-show {
+      aspect-ratio: auto;
+      height: 352px;
     }
 
     .media-thumb img {
@@ -496,25 +511,75 @@
       object-fit: cover;
     }
 
-    .media-badge-play {
+    .media-facade {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      cursor: pointer;
+      background: #141715;
+      color: inherit;
+    }
+
+    .media-facade:focus-visible {
+      outline: 2px solid var(--on-accent);
+      outline-offset: -3px;
+      box-shadow: inset 0 0 0 5px var(--accent);
+    }
+
+    .media-play {
       position: absolute;
-      right: 12px;
-      bottom: 12px;
-      width: 38px;
-      height: 38px;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(20, 23, 21, 0.22);
+    }
+
+    .media-play-circle,
+    .media-badge-play {
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      min-height: 44px;
       border-radius: 50%;
-      background: rgba(36, 66, 52, 0.92);
+      background: var(--accent);
       color: var(--on-accent);
       display: flex;
       align-items: center;
       justify-content: center;
+      transition: transform 0.2s ease, background 0.2s ease;
     }
 
+    .media-badge-play {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+    }
+
+    .media-facade:hover .media-play-circle,
+    .media-card:hover .media-badge-play {
+      transform: scale(1.06);
+      background: var(--accent-hover);
+    }
+
+    .media-play-circle svg,
     .media-badge-play svg {
-      width: 15px;
-      height: 15px;
+      width: 18px;
+      height: 18px;
       fill: currentColor;
       margin-left: 2px;
+    }
+
+    .media-thumb iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
     }
 
     .media-info {
@@ -535,6 +600,21 @@
     .media-info p {
       font-size: 0.88rem;
       color: var(--muted);
+    }
+
+    .media-escape {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      margin-top: 0.15rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .media-escape:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
 
     /* Field Notes Split */
@@ -978,7 +1058,9 @@
       .media-card:hover,
       .outpost-card:hover,
       .video-facade:hover img,
-      .video-facade:hover .play-circle {
+      .video-facade:hover .play-circle,
+      .media-facade:hover .media-play-circle,
+      .media-card:hover .media-badge-play {
         transform: none;
       }
     }
@@ -1152,81 +1234,109 @@
         </div>
 
         <div class="media-grid">
-          <a class="media-card" href="https://www.youtube.com/watch?v=eePy_YRiHZA" target="_blank"
-            rel="noopener noreferrer">
-            <div class="media-thumb">
-              <img src="https://img.youtube.com/vi/eePy_YRiHZA/maxresdefault.jpg"
-                alt="The 5-Day Systems Reset Interview" loading="lazy" width="400" height="225">
-              <span class="media-badge-play" aria-hidden="true"><svg viewBox="0 0 24 24">
-                  <path d="M8 5v14l11-7z" />
-                </svg></span>
+          <article class="media-card">
+            <div class="media-thumb media-embed--youtube" data-embed-frame data-provider="youtube"
+              data-media-id="eePy_YRiHZA" data-title="The 5-Day Systems Reset"
+              data-fallback-url="https://www.youtube.com/watch?v=eePy_YRiHZA">
+              <button type="button" class="media-facade"
+                aria-label="Play episode: The 5-Day Systems Reset on YouTube">
+                <img src="https://img.youtube.com/vi/eePy_YRiHZA/maxresdefault.jpg" alt="" loading="lazy" width="400"
+                  height="225">
+                <span class="media-play" aria-hidden="true"><span class="media-play-circle"><svg viewBox="0 0 24 24">
+                      <path d="M8 5v14l11-7z" />
+                    </svg></span></span>
+              </button>
             </div>
             <div class="media-info">
               <h3>The 5-Day Systems Reset</h3>
               <p>Men's Lifeline Academy · YouTube</p>
+              <a class="media-escape" href="https://www.youtube.com/watch?v=eePy_YRiHZA" target="_blank"
+                rel="noopener noreferrer">Open on YouTube</a>
             </div>
-          </a>
+          </article>
 
-          <a class="media-card" href="https://open.spotify.com/show/67mTJJkjSUab7u6vGb9jyJ" target="_blank"
-            rel="noopener noreferrer">
-            <div class="media-thumb">
-              <img src="images/digital-trailblazer-podcast.jpg" alt="Leave Work at Work on Digital Trailblazer Podcast"
-                loading="lazy" width="400" height="225">
-              <span class="media-badge-play" aria-hidden="true"><svg viewBox="0 0 24 24">
-                  <path d="M8 5v14l11-7z" />
-                </svg></span>
+          <article class="media-card">
+            <div class="media-thumb media-embed--spotify-show" data-embed-frame data-provider="spotify"
+              data-media-id="67mTJJkjSUab7u6vGb9jyJ" data-spotify-type="show" data-title="Leave Work at Work"
+              data-fallback-url="https://open.spotify.com/show/67mTJJkjSUab7u6vGb9jyJ">
+              <button type="button" class="media-facade" aria-label="Play show: Leave Work at Work on Spotify">
+                <img src="images/digital-trailblazer-podcast.jpg" alt="" loading="lazy" width="400" height="225">
+                <span class="media-play" aria-hidden="true"><span class="media-play-circle"><svg viewBox="0 0 24 24">
+                      <path d="M8 5v14l11-7z" />
+                    </svg></span></span>
+              </button>
             </div>
             <div class="media-info">
               <h3>Leave Work at Work</h3>
               <p>Digital Trailblazer · Spotify</p>
+              <a class="media-escape" href="https://open.spotify.com/show/67mTJJkjSUab7u6vGb9jyJ" target="_blank"
+                rel="noopener noreferrer">Open on Spotify</a>
             </div>
-          </a>
+          </article>
 
-          <a class="media-card" href="https://open.spotify.com/episode/0IEfdklAHmVM8d2KXm1PO2?si=6sHtpluxRharQOGZxT2HQw"
-            target="_blank" rel="noopener noreferrer">
-            <div class="media-thumb">
-              <img src="images/full-strength-podcast-v3.png"
-                alt="Building Systems For A Better Life on Full Strength Podcast" loading="lazy" width="400"
-                height="225">
-              <span class="media-badge-play" aria-hidden="true"><svg viewBox="0 0 24 24">
-                  <path d="M8 5v14l11-7z" />
-                </svg></span>
+          <article class="media-card">
+            <div class="media-thumb media-embed--spotify-episode" data-embed-frame data-provider="spotify"
+              data-media-id="0IEfdklAHmVM8d2KXm1PO2" data-spotify-type="episode"
+              data-title="Building Systems For A Better Life"
+              data-fallback-url="https://open.spotify.com/episode/0IEfdklAHmVM8d2KXm1PO2?si=6sHtpluxRharQOGZxT2HQw">
+              <button type="button" class="media-facade"
+                aria-label="Play episode: Building Systems For A Better Life on Spotify">
+                <img src="images/full-strength-podcast-v3.png" alt="" loading="lazy" width="400" height="225">
+                <span class="media-play" aria-hidden="true"><span class="media-play-circle"><svg viewBox="0 0 24 24">
+                      <path d="M8 5v14l11-7z" />
+                    </svg></span></span>
+              </button>
             </div>
             <div class="media-info">
               <h3>Building Systems For A Better Life</h3>
               <p>Full Strength Podcast · Spotify</p>
+              <a class="media-escape"
+                href="https://open.spotify.com/episode/0IEfdklAHmVM8d2KXm1PO2?si=6sHtpluxRharQOGZxT2HQw" target="_blank"
+                rel="noopener noreferrer">Open on Spotify</a>
             </div>
-          </a>
+          </article>
 
-          <a class="media-card" href="https://www.youtube.com/watch?v=5i7rME04vHY" target="_blank"
-            rel="noopener noreferrer">
-            <div class="media-thumb">
-              <img src="https://img.youtube.com/vi/5i7rME04vHY/maxresdefault.jpg" alt="Monolithic Man Interview"
-                loading="lazy" width="400" height="225">
-              <span class="media-badge-play" aria-hidden="true"><svg viewBox="0 0 24 24">
-                  <path d="M8 5v14l11-7z" />
-                </svg></span>
+          <article class="media-card">
+            <div class="media-thumb media-embed--youtube" data-embed-frame data-provider="youtube"
+              data-media-id="5i7rME04vHY" data-title="Building Systems That Hold Up"
+              data-fallback-url="https://www.youtube.com/watch?v=5i7rME04vHY">
+              <button type="button" class="media-facade"
+                aria-label="Play episode: Building Systems That Hold Up on YouTube">
+                <img src="https://img.youtube.com/vi/5i7rME04vHY/maxresdefault.jpg" alt="" loading="lazy" width="400"
+                  height="225">
+                <span class="media-play" aria-hidden="true"><span class="media-play-circle"><svg viewBox="0 0 24 24">
+                      <path d="M8 5v14l11-7z" />
+                    </svg></span></span>
+              </button>
             </div>
             <div class="media-info">
               <h3>Building Systems That Hold Up</h3>
               <p>Monolithic Man · YouTube</p>
+              <a class="media-escape" href="https://www.youtube.com/watch?v=5i7rME04vHY" target="_blank"
+                rel="noopener noreferrer">Open on YouTube</a>
             </div>
-          </a>
+          </article>
 
-          <a class="media-card" href="https://www.youtube.com/watch?v=J2eOMDJneYc&t=1s" target="_blank"
-            rel="noopener noreferrer">
-            <div class="media-thumb">
-              <img src="https://img.youtube.com/vi/J2eOMDJneYc/maxresdefault.jpg" alt="Building Simple Family Systems"
-                loading="lazy" width="400" height="225">
-              <span class="media-badge-play" aria-hidden="true"><svg viewBox="0 0 24 24">
-                  <path d="M8 5v14l11-7z" />
-                </svg></span>
+          <article class="media-card">
+            <div class="media-thumb media-embed--youtube" data-embed-frame data-provider="youtube"
+              data-media-id="J2eOMDJneYc" data-start="1" data-title="Simple Family Systems"
+              data-fallback-url="https://www.youtube.com/watch?v=J2eOMDJneYc&t=1s">
+              <button type="button" class="media-facade"
+                aria-label="Play episode: Simple Family Systems on YouTube">
+                <img src="https://img.youtube.com/vi/J2eOMDJneYc/maxresdefault.jpg" alt="" loading="lazy" width="400"
+                  height="225">
+                <span class="media-play" aria-hidden="true"><span class="media-play-circle"><svg viewBox="0 0 24 24">
+                      <path d="M8 5v14l11-7z" />
+                    </svg></span></span>
+              </button>
             </div>
             <div class="media-info">
               <h3>Simple Family Systems</h3>
               <p>Men's Life Academy · YouTube</p>
+              <a class="media-escape" href="https://www.youtube.com/watch?v=J2eOMDJneYc&t=1s" target="_blank"
+                rel="noopener noreferrer">Open on YouTube</a>
             </div>
-          </a>
+          </article>
 
           <a class="media-card" href="https://x.com/i/spaces/1OwxWeeZoPVGQ?s=20" target="_blank"
             rel="noopener noreferrer">
@@ -1477,6 +1587,7 @@
     </div>
   </footer>
 
+  <script src="/js/media-embeds.js"></script>
   <script>
     (function () {
       var track = document.getElementById("shorts-track");
