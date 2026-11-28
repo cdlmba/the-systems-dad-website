@@ -100,17 +100,22 @@ def load_all_components(brand):
                         
     return components
 
+TSD_HOMEPAGE_SOURCE = 'index.html'
 TSD_HOMEPAGE_ARTIFACT = os.path.join('artifacts', 'tsd-onepager.html')
 TSD_HOMEPAGE_DEST = os.path.join('vault_tsd', 'index.html')
 
 def apply_tsd_homepage_artifact():
-    """TSD / is a standalone one-pager; do not regenerate from tsd-index.template.html."""
-    if not os.path.isfile(TSD_HOMEPAGE_ARTIFACT):
-        print(f"Warning: Missing {TSD_HOMEPAGE_ARTIFACT}; TSD homepage not updated.")
+    """TSD / is the full hub homepage (index.html), not the compact one-pager."""
+    source = TSD_HOMEPAGE_SOURCE if os.path.isfile(TSD_HOMEPAGE_SOURCE) else TSD_HOMEPAGE_ARTIFACT
+    if not os.path.isfile(source):
+        print(f"Warning: Missing {source}; TSD homepage not updated.")
         return
     os.makedirs(os.path.dirname(TSD_HOMEPAGE_DEST), exist_ok=True)
-    shutil.copy2(TSD_HOMEPAGE_ARTIFACT, TSD_HOMEPAGE_DEST)
-    print(f"  ✅ Applied TSD homepage: {TSD_HOMEPAGE_ARTIFACT} → {TSD_HOMEPAGE_DEST}")
+    shutil.copy2(source, TSD_HOMEPAGE_DEST)
+    if os.path.normpath(source) != os.path.normpath(TSD_HOMEPAGE_ARTIFACT):
+        os.makedirs(os.path.dirname(TSD_HOMEPAGE_ARTIFACT), exist_ok=True)
+        shutil.copy2(source, TSD_HOMEPAGE_ARTIFACT)
+    print(f"  Applied TSD homepage: {source} → {TSD_HOMEPAGE_DEST}")
 
 def build_brand(brand, args):
     print(f"🛠️ Building Brand: {brand.upper()}")
@@ -127,6 +132,7 @@ def build_brand(brand, args):
     for f in os.listdir(config['template_dir']):
         if not f.endswith('.template.html'):
             continue
+        # TSD / is the committed full hub at index.html, not tsd-index.template.html.
         if is_tsd and f == 'tsd-index.template.html':
             continue
 
