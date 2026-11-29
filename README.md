@@ -1,12 +1,12 @@
 # The Systems Dad (TSD) Website
 
-Canonical website repository for **The Systems Dad** (`thesystemsdad.com`), the operating system and mentorship platform for high-performing fathers reclaiming margin, family presence, and operational calm.
+**This repository is not deployed.** Production `thesystemsdad.com` ships from [`cdlmba/ChristopherLynnSystemsWebsite`](https://github.com/cdlmba/ChristopherLynnSystemsWebsite) `vault_tsd/` via the Cloudflare Worker. Treat this repo as a working copy of the Nov 27 social-persona hub (pages, sitemap, `_redirects`). Prefer archiving it after that vault is the single source of truth.
 
 ## Repository Overview
 
 - **Local Path**: `c:\Users\Test\OneDrive\Documents\1 Projects\123 The Systems Dad Website`
 - **GitHub**: [`cdlmba/the-systems-dad-website`](https://github.com/cdlmba/the-systems-dad-website)
-- **Domain**: `thesystemsdad.com`
+- **Domain**: `thesystemsdad.com` (served from ChristopherLynnSystemsWebsite, not this repo)
 - **Voice & Offer SSOT**: `cdlmba/control-tower`
 
 ## Directory Structure
@@ -61,8 +61,9 @@ npm run build:sitemap  # Updates sitemap.xml
 
 ## Deployment
 
-Deploy via Cloudflare Pages:
+Do not deploy this repo. Ship TSD from ChristopherLynnSystemsWebsite:
 
 ```bash
-npm run deploy
+# in cdlmba/ChristopherLynnSystemsWebsite
+npx wrangler deploy
 ```
