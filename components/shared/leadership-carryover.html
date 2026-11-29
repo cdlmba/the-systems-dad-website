@@ -5,58 +5,58 @@
     <div id="carryover-intro">
         <h3 style="color: var(--text-color-emphasis); margin-bottom: 1rem; font-size: 1.5rem;">The Carryover Audit</h3>
         <p style="color: var(--text-color-muted); margin-bottom: 2rem; line-height: 1.6;">
-            You fix big problems at work. Then you walk through the front door still running that same voice. Take this 1-minute check to see if work is still driving the house.
+            Half the battle at 5:00 is closing my laptop without dragging my last meeting into the kitchen with me. Think about how last Tuesday night actually went at your house, especially if work was busy. Nothing you pick is saved anywhere, and there's no email form at the end.
         </p>
-        <button onclick="startCarryover()" class="cta-button cta-button-primary" style="width: 100%;">Take The Carryover Audit →</button>
+        <button onclick="startCarryover()" class="cta-button cta-button-primary" style="width: 100%;">Start →</button>
     </div>
 
     <!-- Question 1 -->
     <div id="carryover-q1" style="display: none;">
         <div style="font-size: 0.8rem; color: var(--primary-color); font-weight: 700; margin-bottom: 0.5rem; text-transform: uppercase;">Question 1 / 5</div>
-        <h4 style="margin-bottom: 1.5rem; color: var(--text-color-emphasis); line-height: 1.4;">Do you walk in the door and immediately start looking for things to fix?</h4>
+        <h4 style="margin-bottom: 1.5rem; color: var(--text-color-emphasis); line-height: 1.4;">Where is your phone between 5:30 and 7:30 most weeknights?</h4>
         <div style="display: grid; gap: 1rem;">
-            <button onclick="nextCarryover(1, true)" class="cta-button" style="background: var(--bg-dark-alt); border: 1px solid var(--border-color); color: white; text-align: left;">Yes. I start straightening shoes and asking why the dishes aren't done.</button>
-            <button onclick="nextCarryover(1, false)" class="cta-button" style="background: var(--bg-dark-alt); border: 1px solid var(--border-color); color: white; text-align: left;">No. I leave work at the desk and just say hello.</button>
+            <button onclick="nextCarryover(1, true)" class="cta-button" style="background: var(--bg-dark-alt); border: 1px solid var(--border-color); color: white; text-align: left;">It's in my pocket or face-up on the table in case somebody messages me from work.</button>
+            <button onclick="nextCarryover(1, false)" class="cta-button" style="background: var(--bg-dark-alt); border: 1px solid var(--border-color); color: white; text-align: left;">I leave it plugged in on the kitchen counter until the kids go to bed.</button>
         </div>
     </div>
 
     <!-- Question 2 -->
     <div id="carryover-q2" style="display: none;">
         <div style="font-size: 0.8rem; color: var(--primary-color); font-weight: 700; margin-bottom: 0.5rem; text-transform: uppercase;">Question 2 / 5</div>
-        <h4 style="margin-bottom: 1.5rem; color: var(--text-color-emphasis); line-height: 1.4;">When you ask your kids about their day, does it feel like a status meeting?</h4>
+        <h4 style="margin-bottom: 1.5rem; color: var(--text-color-emphasis); line-height: 1.4;">When one of your kids takes a long time explaining something small at dinner, what are you usually doing?</h4>
         <div style="display: grid; gap: 1rem;">
-            <button onclick="nextCarryover(2, true)" class="cta-button" style="background: var(--bg-dark-alt); border: 1px solid var(--border-color); color: white; text-align: left;">Yes. I catch myself sorting their answers into action items instead of listening.</button>
-            <button onclick="nextCarryover(2, false)" class="cta-button" style="background: var(--bg-dark-alt); border: 1px solid var(--border-color); color: white; text-align: left;">No. I can just sit at the table and hear about their day.</button>
+            <button onclick="nextCarryover(2, true)" class="cta-button" style="background: var(--bg-dark-alt); border: 1px solid var(--border-color); color: white; text-align: left;">I'm half-listening while I think through an email I still need to send tonight, or I try to hurry them along.</button>
+            <button onclick="nextCarryover(2, false)" class="cta-button" style="background: var(--bg-dark-alt); border: 1px solid var(--border-color); color: white; text-align: left;">I can sit there and hear the whole story without trying to speed it up.</button>
         </div>
     </div>
 
     <!-- Question 3 -->
     <div id="carryover-q3" style="display: none;">
         <div style="font-size: 0.8rem; color: var(--primary-color); font-weight: 700; margin-bottom: 0.5rem; text-transform: uppercase;">Question 3 / 5</div>
-        <h4 style="margin-bottom: 1.5rem; color: var(--text-color-emphasis); line-height: 1.4;">Do you catch yourself judging how your wife is running the house?</h4>
+        <h4 style="margin-bottom: 1.5rem; color: var(--text-color-emphasis); line-height: 1.4;">When you come home to shoes piled by the door and dinner running behind, what's your first reaction?</h4>
         <div style="display: grid; gap: 1rem;">
-            <button onclick="nextCarryover(3, true)" class="cta-button" style="background: var(--bg-dark-alt); border: 1px solid var(--border-color); color: white; text-align: left;">Yes. I notice clutter or late schedules and let it frustrate me.</button>
-            <button onclick="nextCarryover(3, false)" class="cta-button" style="background: var(--bg-dark-alt); border: 1px solid var(--border-color); color: white; text-align: left;">No. I know she's carrying a full day of work too.</button>
+            <button onclick="nextCarryover(3, true)" class="cta-button" style="background: var(--bg-dark-alt); border: 1px solid var(--border-color); color: white; text-align: left;">I get short with people and start telling everybody what to clean up.</button>
+            <button onclick="nextCarryover(3, false)" class="cta-button" style="background: var(--bg-dark-alt); border: 1px solid var(--border-color); color: white; text-align: left;">I say hi to everybody first and ask what I can help get on the table.</button>
         </div>
     </div>
 
     <!-- Question 4 -->
     <div id="carryover-q4" style="display: none;">
         <div style="font-size: 0.8rem; color: var(--primary-color); font-weight: 700; margin-bottom: 0.5rem; text-transform: uppercase;">Question 4 / 5</div>
-        <h4 style="margin-bottom: 1.5rem; color: var(--text-color-emphasis); line-height: 1.4;">Does the living room go quiet when your car pulls into the driveway?</h4>
+        <h4 style="margin-bottom: 1.5rem; color: var(--text-color-emphasis); line-height: 1.4;">Suppose your wife or partner brings up a change to Saturday's plans at 8:00 on a Wednesday night. How does that go?</h4>
         <div style="display: grid; gap: 1rem;">
-            <button onclick="nextCarryover(4, true)" class="cta-button" style="background: var(--bg-dark-alt); border: 1px solid var(--border-color); color: white; text-align: left;">Yes. The house tightens up when they hear my key in the door.</button>
-            <button onclick="nextCarryover(4, false)" class="cta-button" style="background: var(--bg-dark-alt); border: 1px solid var(--border-color); color: white; text-align: left;">No. They keep playing and running around.</button>
+            <button onclick="nextCarryover(4, true)" class="cta-button" style="background: var(--bg-dark-alt); border: 1px solid var(--border-color); color: white; text-align: left;">Usually tense, because I've been making decisions since 8:00 AM and don't want to talk through one more thing.</button>
+            <button onclick="nextCarryover(4, false)" class="cta-button" style="background: var(--bg-dark-alt); border: 1px solid var(--border-color); color: white; text-align: left;">Easy enough. We already went over the week's calendar on Sunday, so moving one thing around takes two minutes.</button>
         </div>
     </div>
 
     <!-- Question 5 -->
     <div id="carryover-q5" style="display: none;">
         <div style="font-size: 0.8rem; color: var(--primary-color); font-weight: 700; margin-bottom: 0.5rem; text-transform: uppercase;">Question 5 / 5</div>
-        <h4 style="margin-bottom: 1.4rem; color: var(--text-color-emphasis); line-height: 1.4;">Do you use a long day at the office as a shield to skip your share at home?</h4>
+        <h4 style="margin-bottom: 1.4rem; color: var(--text-color-emphasis); line-height: 1.4;">Once dinner's over on a heavy workweek, what do the next two hours look like for you?</h4>
         <div style="display: grid; gap: 1rem;">
-            <button onclick="nextCarryover(5, true)" class="cta-button" style="background: var(--bg-dark-alt); border: 1px solid var(--border-color); color: white; text-align: left;">Yes. I tell myself earning the paycheck was my only job today.</button>
-            <button onclick="nextCarryover(5, false)" class="cta-button" style="background: var(--bg-dark-alt); border: 1px solid var(--border-color); color: white; text-align: left;">No. I know dinner, bedtime, and showing up are part of the work.</button>
+            <button onclick="nextCarryover(5, true)" class="cta-button" style="background: var(--bg-dark-alt); border: 1px solid var(--border-color); color: white; text-align: left;">I'm pretty worn out, so I end up scrolling on the couch or opening my laptop again.</button>
+            <button onclick="nextCarryover(5, false)" class="cta-button" style="background: var(--bg-dark-alt); border: 1px solid var(--border-color); color: white; text-align: left;">I still have enough energy left to read at bedtime or hang out in the living room.</button>
         </div>
     </div>
 
@@ -64,7 +64,7 @@
     <div id="carryover-result" style="display: none;">
         <h3 id="carryover-result-title" style="color: var(--text-color-emphasis); margin-bottom: 1rem;">Result</h3>
         <p id="carryover-result-desc" style="color: var(--text-color-muted); margin-bottom: 2rem; line-height: 1.6;"></p>
-        <a id="carryover-result-cta" href="/services" class="cta-button cta-button-primary" style="display: block; text-align: center; width: 100%; box-sizing: border-box;">Explore 1:1 Services →</a>
+        <a id="carryover-result-cta" href="/services" class="cta-button cta-button-primary" style="display: block; text-align: center; width: 100%; box-sizing: border-box;">See how 1:1 sessions work →</a>
     </div>
 </div>
 
@@ -95,18 +95,18 @@
         const resDiv = document.getElementById('carryover-result');
         
         if (carryoverScore >= 4) {
-            title.textContent = "Work is still driving the house";
-            desc.textContent = "You're running the household like a project that's falling behind schedule. When the workday follows you in the front door, everybody tightens up. A ten-minute shutdown routine before you leave the desk parks the open tasks so dinner doesn't feel like a status call.";
-            cta.textContent = "Explore 1:1 Services →";
+            title.textContent = "Most of your workday is following you into the kitchen";
+            desc.textContent = "When four or five of those sound familiar, the trouble usually starts around 4:45, before you ever leave your desk. If I close my laptop without writing down what's waiting for me in the morning, I end up thinking about work all through dinner and getting impatient with everyone at home. What helped me most was stopping at 4:50 to write tomorrow's first task on a notepad, then plugging my phone in on the kitchen counter as soon as I walk in. If your calendar and evenings feel stuck like this every week, we can clean them up together 1:1.";
+            cta.textContent = "See how 1:1 sessions work →";
             cta.href = "/services";
         } else if (carryoverScore >= 2) {
-            title.textContent = "Work is leaking into dinner";
-            desc.textContent = "You're sitting at the table, but you're still mentally triaging an email thread or tomorrow's calendar. It works on the surface, but your kids notice when your eyes are on the screen. A quick 4:50 shutdown parks the open loops before you walk inside.";
-            cta.textContent = "Explore 1:1 Services →";
+            title.textContent = "You're at the dinner table, but part of your head is still on Slack";
+            desc.textContent = "Most weeks I talk to guys in this exact spot: you're sitting at the dinner table by 5:30, except you're still thinking about an unfinished Slack thread or a meeting first thing tomorrow. Kids pick up on that pretty quickly. Before you shut your computer tomorrow afternoon, take five minutes at 4:50 to write down whatever didn't get finished so you don't carry it into the kitchen with you.";
+            cta.textContent = "See how 1:1 sessions work →";
             cta.href = "/services";
         } else {
-            title.textContent = "Clean boundary at the front door";
-            desc.textContent = "You have a working line between your job and home. The main job now is keeping it protected so late pings and meeting creep don't start chipping away at it.";
+            title.textContent = "When you close your laptop at 5:00, you're actually done";
+            desc.textContent = "Most of the guys I talk to still have Slack buzzing in their pocket while they're trying to get dinner on the table, so whatever you're doing around 4:50 is working. Every Tuesday I send out a short email called Field Notes about what's working on my own calendar at the office and around the house if you want to read along.";
             cta.textContent = "Read Field Notes →";
             cta.href = "/field-notes";
         }
