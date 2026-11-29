@@ -1,99 +1,143 @@
 <!-- The Carryover Audit Component -->
-<div class="diagnostic-container leadership-carryover" style="background: var(--card-bg); border: 2px solid var(--primary-color); border-radius: 1.5rem; padding: 2.5rem; max-width: 600px; margin: 2rem auto; box-shadow: var(--shadow-xl); position: relative; overflow: hidden;">
+<div class="diagnostic-container leadership-carryover"
+    style="background: var(--card-bg); border: 2px solid var(--primary-color); border-radius: 1.5rem; padding: 2.5rem; max-width: 600px; margin: 2rem auto; box-shadow: var(--shadow-xl); position: relative; overflow: hidden;">
     <div style="position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--primary-color);"></div>
-    
+
     <div id="carryover-intro">
         <h3 style="color: var(--text-color-emphasis); margin-bottom: 1rem; font-size: 1.5rem;">The Carryover Audit</h3>
         <p style="color: var(--text-color-muted); margin-bottom: 2rem; line-height: 1.6;">
-            Half the battle at 5:00 is closing my laptop without dragging my last meeting into the kitchen with me. Think about how last Tuesday night actually went at your house, especially if work was busy. Nothing you pick is saved anywhere, and there's no email form at the end.
+            Half the battle at 5:00 is closing my laptop without dragging my last meeting into the kitchen with me.
+            Think about how last Tuesday night actually went at your house, especially if work was busy. Nothing you
+            pick is saved anywhere, and there's no email form at the end.
         </p>
         <button onclick="startCarryover()" class="cta-button cta-button-primary" style="width: 100%;">Start →</button>
     </div>
 
     <!-- Question 1 -->
     <div id="carryover-q1" style="display: none;">
-        <div style="font-size: 0.8rem; color: var(--primary-color); font-weight: 700; margin-bottom: 0.5rem; text-transform: uppercase;">Question 1 / 5</div>
-        <h4 style="margin-bottom: 1.5rem; color: var(--text-color-emphasis); line-height: 1.4;">Where is your phone between 5:30 and 7:30 most weeknights?</h4>
+        <div
+            style="font-size: 0.8rem; color: var(--primary-color); font-weight: 700; margin-bottom: 0.5rem; text-transform: uppercase;">
+            Question 1 / 5</div>
+        <h4 style="margin-bottom: 1.5rem; color: var(--text-color-emphasis); line-height: 1.4;">Where is your phone
+            between 5:30 and 7:30 most weeknights?</h4>
         <div style="display: grid; gap: 1rem;">
-            <button onclick="nextCarryover(1, true)" class="cta-button" style="background: var(--bg-dark-alt); border: 1px solid var(--border-color); color: white; text-align: left;">It's in my pocket or face-up on the table in case somebody messages me from work.</button>
-            <button onclick="nextCarryover(1, false)" class="cta-button" style="background: var(--bg-dark-alt); border: 1px solid var(--border-color); color: white; text-align: left;">I leave it plugged in on the kitchen counter until the kids go to bed.</button>
+            <button onclick="nextCarryover(1, true)" class="cta-button"
+                style="background: var(--bg-dark-alt); border: 1px solid var(--border-color); color: white; text-align: left;">It's
+                in my pocket or face-up on the table in case somebody messages me from work.</button>
+            <button onclick="nextCarryover(1, false)" class="cta-button"
+                style="background: var(--bg-dark-alt); border: 1px solid var(--border-color); color: white; text-align: left;">I
+                leave it plugged in on the kitchen counter until the kids go to bed.</button>
         </div>
     </div>
 
     <!-- Question 2 -->
     <div id="carryover-q2" style="display: none;">
-        <div style="font-size: 0.8rem; color: var(--primary-color); font-weight: 700; margin-bottom: 0.5rem; text-transform: uppercase;">Question 2 / 5</div>
-        <h4 style="margin-bottom: 1.5rem; color: var(--text-color-emphasis); line-height: 1.4;">When one of your kids takes a long time explaining something small at dinner, what are you usually doing?</h4>
+        <div
+            style="font-size: 0.8rem; color: var(--primary-color); font-weight: 700; margin-bottom: 0.5rem; text-transform: uppercase;">
+            Question 2 / 5</div>
+        <h4 style="margin-bottom: 1.5rem; color: var(--text-color-emphasis); line-height: 1.4;">When one of your kids
+            takes a long time explaining something small at dinner, what are you usually doing?</h4>
         <div style="display: grid; gap: 1rem;">
-            <button onclick="nextCarryover(2, true)" class="cta-button" style="background: var(--bg-dark-alt); border: 1px solid var(--border-color); color: white; text-align: left;">I'm half-listening while I think through an email I still need to send tonight, or I try to hurry them along.</button>
-            <button onclick="nextCarryover(2, false)" class="cta-button" style="background: var(--bg-dark-alt); border: 1px solid var(--border-color); color: white; text-align: left;">I can sit there and hear the whole story without trying to speed it up.</button>
+            <button onclick="nextCarryover(2, true)" class="cta-button"
+                style="background: var(--bg-dark-alt); border: 1px solid var(--border-color); color: white; text-align: left;">I'm
+                half-listening while I think through an email I still need to send tonight, or I try to hurry them
+                along.</button>
+            <button onclick="nextCarryover(2, false)" class="cta-button"
+                style="background: var(--bg-dark-alt); border: 1px solid var(--border-color); color: white; text-align: left;">I
+                can sit there and hear the whole story without trying to speed it up.</button>
         </div>
     </div>
 
     <!-- Question 3 -->
     <div id="carryover-q3" style="display: none;">
-        <div style="font-size: 0.8rem; color: var(--primary-color); font-weight: 700; margin-bottom: 0.5rem; text-transform: uppercase;">Question 3 / 5</div>
-        <h4 style="margin-bottom: 1.5rem; color: var(--text-color-emphasis); line-height: 1.4;">When you come home to shoes piled by the door and dinner running behind, what's your first reaction?</h4>
+        <div
+            style="font-size: 0.8rem; color: var(--primary-color); font-weight: 700; margin-bottom: 0.5rem; text-transform: uppercase;">
+            Question 3 / 5</div>
+        <h4 style="margin-bottom: 1.5rem; color: var(--text-color-emphasis); line-height: 1.4;">When you come home to
+            shoes piled by the door and dinner running behind, what's your first reaction?</h4>
         <div style="display: grid; gap: 1rem;">
-            <button onclick="nextCarryover(3, true)" class="cta-button" style="background: var(--bg-dark-alt); border: 1px solid var(--border-color); color: white; text-align: left;">I get short with people and start telling everybody what to clean up.</button>
-            <button onclick="nextCarryover(3, false)" class="cta-button" style="background: var(--bg-dark-alt); border: 1px solid var(--border-color); color: white; text-align: left;">I say hi to everybody first and ask what I can help get on the table.</button>
+            <button onclick="nextCarryover(3, true)" class="cta-button"
+                style="background: var(--bg-dark-alt); border: 1px solid var(--border-color); color: white; text-align: left;">I
+                get short with people and start telling everybody what to clean up.</button>
+            <button onclick="nextCarryover(3, false)" class="cta-button"
+                style="background: var(--bg-dark-alt); border: 1px solid var(--border-color); color: white; text-align: left;">I
+                say hi to everybody first and ask what I can help get on the table.</button>
         </div>
     </div>
 
     <!-- Question 4 -->
     <div id="carryover-q4" style="display: none;">
-        <div style="font-size: 0.8rem; color: var(--primary-color); font-weight: 700; margin-bottom: 0.5rem; text-transform: uppercase;">Question 4 / 5</div>
-        <h4 style="margin-bottom: 1.5rem; color: var(--text-color-emphasis); line-height: 1.4;">Suppose your wife or partner brings up a change to Saturday's plans at 8:00 on a Wednesday night. How does that go?</h4>
+        <div
+            style="font-size: 0.8rem; color: var(--primary-color); font-weight: 700; margin-bottom: 0.5rem; text-transform: uppercase;">
+            Question 4 / 5</div>
+        <h4 style="margin-bottom: 1.5rem; color: var(--text-color-emphasis); line-height: 1.4;">Suppose your wife or
+            partner brings up a change to Saturday's plans at 8:00 on a Wednesday night. How does that go?</h4>
         <div style="display: grid; gap: 1rem;">
-            <button onclick="nextCarryover(4, true)" class="cta-button" style="background: var(--bg-dark-alt); border: 1px solid var(--border-color); color: white; text-align: left;">Usually tense, because I've been making decisions since 8:00 AM and don't want to talk through one more thing.</button>
-            <button onclick="nextCarryover(4, false)" class="cta-button" style="background: var(--bg-dark-alt); border: 1px solid var(--border-color); color: white; text-align: left;">Easy enough. We already went over the week's calendar on Sunday, so moving one thing around takes two minutes.</button>
+            <button onclick="nextCarryover(4, true)" class="cta-button"
+                style="background: var(--bg-dark-alt); border: 1px solid var(--border-color); color: white; text-align: left;">Usually
+                tense, because I've been making decisions since 8:00 AM and don't want to talk through one more
+                thing.</button>
+            <button onclick="nextCarryover(4, false)" class="cta-button"
+                style="background: var(--bg-dark-alt); border: 1px solid var(--border-color); color: white; text-align: left;">Easy
+                enough. We already went over the week's calendar on Sunday, so moving one thing around takes two
+                minutes.</button>
         </div>
     </div>
 
     <!-- Question 5 -->
     <div id="carryover-q5" style="display: none;">
-        <div style="font-size: 0.8rem; color: var(--primary-color); font-weight: 700; margin-bottom: 0.5rem; text-transform: uppercase;">Question 5 / 5</div>
-        <h4 style="margin-bottom: 1.4rem; color: var(--text-color-emphasis); line-height: 1.4;">Once dinner's over on a heavy workweek, what do the next two hours look like for you?</h4>
+        <div
+            style="font-size: 0.8rem; color: var(--primary-color); font-weight: 700; margin-bottom: 0.5rem; text-transform: uppercase;">
+            Question 5 / 5</div>
+        <h4 style="margin-bottom: 1.4rem; color: var(--text-color-emphasis); line-height: 1.4;">Once dinner's over on a
+            heavy workweek, what do the next two hours look like for you?</h4>
         <div style="display: grid; gap: 1rem;">
-            <button onclick="nextCarryover(5, true)" class="cta-button" style="background: var(--bg-dark-alt); border: 1px solid var(--border-color); color: white; text-align: left;">I'm pretty worn out, so I end up scrolling on the couch or opening my laptop again.</button>
-            <button onclick="nextCarryover(5, false)" class="cta-button" style="background: var(--bg-dark-alt); border: 1px solid var(--border-color); color: white; text-align: left;">I still have enough energy left to read at bedtime or hang out in the living room.</button>
+            <button onclick="nextCarryover(5, true)" class="cta-button"
+                style="background: var(--bg-dark-alt); border: 1px solid var(--border-color); color: white; text-align: left;">I'm
+                pretty worn out, so I end up scrolling on the couch or opening my laptop again.</button>
+            <button onclick="nextCarryover(5, false)" class="cta-button"
+                style="background: var(--bg-dark-alt); border: 1px solid var(--border-color); color: white; text-align: left;">I
+                still have enough energy left to read at bedtime or hang out in the living room.</button>
         </div>
     </div>
 
     <!-- Results -->
     <div id="carryover-result" style="display: none;">
         <h3 id="carryover-result-title" style="color: var(--text-color-emphasis); margin-bottom: 1rem;">Result</h3>
-        <p id="carryover-result-desc" style="color: var(--text-color-muted); margin-bottom: 2rem; line-height: 1.6;"></p>
-        <a id="carryover-result-cta" href="/services" class="cta-button cta-button-primary" style="display: block; text-align: center; width: 100%; box-sizing: border-box;">See how 1:1 sessions work →</a>
+        <p id="carryover-result-desc" style="color: var(--text-color-muted); margin-bottom: 2rem; line-height: 1.6;">
+        </p>
+        <a id="carryover-result-cta" href="/services" class="cta-button cta-button-primary"
+            style="display: block; text-align: center; width: 100%; box-sizing: border-box;">See how 1:1 sessions work
+            →</a>
     </div>
 </div>
 
 <script>
     let carryoverScore = 0;
-    
+
     function startCarryover() {
         carryoverScore = 0;
         document.getElementById('carryover-intro').style.display = 'none';
         document.getElementById('carryover-q1').style.display = 'block';
     }
-    
+
     function nextCarryover(q, val) {
         if (val) carryoverScore++;
         document.getElementById('carryover-q' + q).style.display = 'none';
-        
+
         if (q < 5) {
             document.getElementById('carryover-q' + (q + 1)).style.display = 'block';
         } else {
             showCarryoverResult();
         }
     }
-    
+
     function showCarryoverResult() {
         const title = document.getElementById('carryover-result-title');
         const desc = document.getElementById('carryover-result-desc');
         const cta = document.getElementById('carryover-result-cta');
         const resDiv = document.getElementById('carryover-result');
-        
+
         if (carryoverScore >= 4) {
             title.textContent = "Most of your workday is following you into the kitchen";
             desc.textContent = "When four or five of those sound familiar, the trouble usually starts around 4:45, before you ever leave your desk. If I close my laptop without writing down what's waiting for me in the morning, I end up thinking about work all through dinner and getting impatient with everyone at home. What helped me most was stopping at 4:50 to write tomorrow's first task on a notepad, then plugging my phone in on the kitchen counter as soon as I walk in. If your calendar and evenings feel stuck like this every week, we can clean them up together 1:1.";
@@ -110,7 +154,7 @@
             cta.textContent = "Read Field Notes →";
             cta.href = "/field-notes";
         }
-        
+
         resDiv.style.display = 'block';
     }
 </script>
