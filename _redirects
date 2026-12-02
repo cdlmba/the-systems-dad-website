@@ -1,3 +1,7 @@
+# Option A: redirect root to ChristopherDLynn.com/dads/ while keeping deep TSD routes live
+/ https://christopherdlynn.com/dads/ 301
+https://www.thesystemsdad.com/ https://christopherdlynn.com/dads/ 301
+
 # Cloudflare Pages 301 redirects for retired legacy TSD routes
 /shop /#start 301
 /home-systems /services 301
