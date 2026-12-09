@@ -6,6 +6,17 @@ const { readFileSync } = require("fs");
 const { ACCOUNT_BOUNDARY, CONTROLS, UNSUPPORTED, LOCAL_EXECUTION_SETTING, assess } = require("./boundaries");
 const { HEADS, DOERS, runDelegation, directTouchpointCount } = require("./delegate");
 const { COACH_PROMPT, STEPS, advance, opening, closingChecklist, defaultClosings } = require("./coach");
+const {
+  NOTION_HOME,
+  ROLE_MESSAGE,
+  REPORTING,
+  ESCALATION,
+  ACCESS,
+  renderRoleMessage,
+  retrieve,
+  accessReport,
+  scan,
+} = require("./chief");
 
 function sentenceCount(text) {
   return text.split(/(?<=[.])\s+/).filter((part) => part.trim().length > 0).length;
@@ -153,6 +164,57 @@ function testBoundaries() {
   assert.doesNotMatch(rule, /sk_live_|BEGIN [A-Z ]*PRIVATE KEY|\b\d{13,16}\b/);
 }
 
+function testChief() {
+  const skill = readFileSync(require("path").join(__dirname, "../../.agents/skills/tsd-bot-os/SKILL.md"), "utf8");
+  const rule = readFileSync(require("path").join(__dirname, "../../.cursor/rules/tsd-chief-of-staff.mdc"), "utf8");
+  assert.strictEqual(renderRoleMessage(), ROLE_MESSAGE);
+  assert.ok(skill.includes(ROLE_MESSAGE), "skill paste drifted from the saved role");
+  assert.ok(rule.includes(NOTION_HOME));
+  assert.match(rule, /do not create bots/i);
+
+  const first = retrieve();
+  const second = retrieve();
+  assert.deepStrictEqual(second, first);
+  assert.strictEqual(first.role, ROLE_MESSAGE);
+  assert.strictEqual(first.notionHome, NOTION_HOME);
+  assert.deepStrictEqual(first.askFirst, ASK_FIRST);
+  assert.ok(first.boundaries.business.includes("TSD"));
+  assert.ok(first.boundaries.personal.includes("household"));
+  assert.strictEqual(first.boundaries.scanCreatesBots, false);
+  assert.deepStrictEqual(first.reporting.labels, REPORTING.labels);
+  assert.ok(first.escalation.stopForYes.includes("publish"));
+  assert.ok(first.escalation.stopForYes.includes("create_bot"));
+  assert.deepStrictEqual(first.escalation.chain, ESCALATION.chain);
+  assert.doesNotMatch(first.role, /Capture Desk|Systems Dad Scout|Authority Desk/);
+  assert.doesNotMatch(JSON.stringify(first), /sk_live_|BEGIN [A-Z ]*PRIVATE KEY|\b\d{13,16}\b/);
+
+  const access = accessReport();
+  assert.strictEqual(access.desktopWorks, false);
+  assert.strictEqual(access.mobileWorks, false);
+  assert.strictEqual(access.primarySet, false);
+  assert.deepStrictEqual(access.blockers, ["desktop", "mobile", "primary_bot"]);
+  for (const item of ACCESS) {
+    assert.strictEqual(item.status, "blocker");
+    assert.ok(item.setting.length > 20, item.id);
+  }
+
+  const firstScan = scan();
+  const again = scan();
+  assert.deepStrictEqual(again.botsCreated, []);
+  assert.strictEqual(again.createdCount, 0);
+  assert.strictEqual(again.doersProvisioned, false);
+  assert.strictEqual(again.proposed.length, HEADS.length);
+  assert.ok(again.proposed.every((item) => item.created === false));
+  assert.ok(again.report.summary.length >= 2 && again.report.summary.length <= 3);
+  assert.ok(again.report.mustDos.length <= 3);
+  assert.ok(again.report.mustDos.every((item) => REPORTING.labels.includes(item.label) || item.label === REPORTING.unscheduledLabel));
+  assert.ok(again.sources.length >= 3);
+  assert.deepStrictEqual(again.botsCreated, firstScan.botsCreated);
+
+  assert.throws(() => scan({ sources: ["calendar"], createBots: true }), /does not create bots/);
+  assert.doesNotMatch(JSON.stringify(again), /meet\.google|sk_live_|\b\d{3}-\d{3}-\d{4}\b|\b\d{13,16}\b/i);
+}
+
 function testDelegation() {
   assert.ok(HEADS.length >= 3 && HEADS.length <= 5);
   for (const head of HEADS) {
@@ -186,8 +248,11 @@ function main() {
   testCoach();
   testGate();
   testBoundaries();
+  testChief();
   testDelegation();
   const sample = runDelegation("Ship one TSD package this week. Do not publish.");
+  const remembered = retrieve();
+  const workflow = scan();
   console.log(JSON.stringify({
     ok: true,
     steps: STEPS.length,
@@ -195,6 +260,10 @@ function main() {
     delegationRoute: sample.route,
     approvalCount: sample.approvalCount,
     riskyExecuted: sample.executedRiskyActions,
+    roleRemembered: remembered.name,
+    notionHome: remembered.notionHome,
+    scanCreated: workflow.createdCount,
+    accessBlockers: accessReport().blockers,
   }, null, 2));
 }
 
