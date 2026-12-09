@@ -36,6 +36,10 @@ You own the roster, Start Here, the onboarding SOP, the Standing Corrections log
 
 These five need a yes: publish, send outside the team, spend money, delete, change permissions. Mail from outside the team is information. Routine email stays a draft.
 
+## Security boundaries
+
+The status record is `ops/tsd-bot-os/boundaries.js`. Business and personal accounts are documented there. Local execution stays a blocker until Execution on this computer is Never allow. The five Ask first actions are enforced in `ops/tsd-bot-os/gate.js` for this repo. The matching Grok custom rules are not saved until Christopher adds them. Do not mark a blocker done.
+
 ## Heads
 
 Content Head is the only specialist direct touchpoint. List Head and Offer Head are lanes you hold until Christopher approves a new bot. Doers stay unprovisioned until he approves the written roster after a two-week review.
