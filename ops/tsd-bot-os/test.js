@@ -2,6 +2,8 @@
 
 const assert = require("assert");
 const { ASK_FIRST, decide } = require("./gate");
+const { readFileSync } = require("fs");
+const { ACCOUNT_BOUNDARY, CONTROLS, UNSUPPORTED, LOCAL_EXECUTION_SETTING, assess } = require("./boundaries");
 const { HEADS, DOERS, runDelegation, directTouchpointCount } = require("./delegate");
 const { COACH_PROMPT, STEPS, advance, opening, closingChecklist, defaultClosings } = require("./coach");
 
@@ -93,6 +95,64 @@ function testGate() {
   assert.strictEqual(webpage.effect, "information");
 }
 
+function testBoundaries() {
+  assert.deepStrictEqual(ACCOUNT_BOUNDARY.business, ["TSD", "CLS"]);
+  assert.ok(ACCOUNT_BOUNDARY.personal.includes("family"));
+  assert.ok(ACCOUNT_BOUNDARY.personal.includes("household"));
+  assert.ok(ACCOUNT_BOUNDARY.offEveryBotComputer.includes("banks"));
+  assert.strictEqual(ACCOUNT_BOUNDARY.status, "documented");
+  assert.match(ACCOUNT_BOUNDARY.separateLogins, /Add account/);
+
+  const local = CONTROLS.find((control) => control.id === "local_execution");
+  assert.strictEqual(local.status, "blocker");
+  assert.strictEqual(local.supported, true);
+  assert.strictEqual(local.setting, LOCAL_EXECUTION_SETTING);
+  assert.match(local.setting, /Execution on this computer/);
+  assert.match(local.setting, /Never allow/);
+  assert.match(local.untilDesktopListed, /Execution on local computer/);
+
+  const step = STEPS.find((item) => item.id === "0.3");
+  assert.match(step.clicks, /Never allow/);
+  assert.match(step.clicks, /Execution on this computer/);
+
+  const grokRules = CONTROLS.find((control) => control.id === "grok_ask_first_rules");
+  const repoRules = CONTROLS.find((control) => control.id === "repo_ask_first");
+  assert.deepStrictEqual(grokRules.actions, ASK_FIRST);
+  assert.deepStrictEqual(repoRules.actions, ASK_FIRST);
+  assert.strictEqual(grokRules.status, "blocker");
+  assert.strictEqual(repoRules.status, "configured");
+  assert.strictEqual(repoRules.evidence, "repo");
+
+  const secrets = CONTROLS.find((control) => control.id === "secrets_out_of_chat_and_notion");
+  assert.deepStrictEqual(secrets.surfaces, ["chat", "Notion"]);
+  assert.ok(secrets.banned.includes("payment card numbers"));
+
+  for (const item of UNSUPPORTED) {
+    assert.strictEqual(item.supported, false);
+    assert.ok(item.alternative && item.alternative.length > 20, item.id);
+  }
+  const card = CONTROLS.find((control) => control.id === "vault_payment_card");
+  assert.strictEqual(card.supported, false);
+  assert.match(card.alternative, /Do not save a payment card/);
+
+  const report = assess();
+  assert.strictEqual(report.accountStatus, "documented");
+  assert.strictEqual(report.readyForMoreConnectors, false);
+  assert.deepStrictEqual(report.blockers, ["local_execution", "grok_ask_first_rules"]);
+  assert.deepStrictEqual(report.configured, ["repo_ask_first", "secrets_out_of_chat_and_notion"]);
+  assert.ok(report.openClicks.includes("account_split"));
+  assert.ok(report.openClicks.includes("auto_review"));
+  assert.ok(report.openClicks.includes("vault_payment_card"));
+
+  const rule = readFileSync(require("path").join(__dirname, "../../.cursor/rules/tsd-security-boundaries.mdc"), "utf8");
+  for (const action of ["publish", "send outside the team", "spend money", "delete", "change permissions"]) {
+    assert.ok(rule.includes(action), action);
+  }
+  assert.match(rule, /Never allow/);
+  assert.match(rule, /chat or in Notion/);
+  assert.doesNotMatch(rule, /sk_live_|BEGIN [A-Z ]*PRIVATE KEY|\b\d{13,16}\b/);
+}
+
 function testDelegation() {
   assert.ok(HEADS.length >= 3 && HEADS.length <= 5);
   for (const head of HEADS) {
@@ -125,6 +185,7 @@ function testDelegation() {
 function main() {
   testCoach();
   testGate();
+  testBoundaries();
   testDelegation();
   const sample = runDelegation("Ship one TSD package this week. Do not publish.");
   console.log(JSON.stringify({

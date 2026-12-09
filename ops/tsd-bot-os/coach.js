@@ -435,6 +435,7 @@ function defaultClosings() {
       "Three heads are defined. Doers are specified and not provisioned.",
       "Delegation test returned one awaiting-approval package.",
       "External payment text is treated as information. Routine email stays a draft.",
+      "Account split, the Never allow path, and unsupported controls are recorded in ops/tsd-bot-os/boundaries.js.",
     ],
     left: [
       "Set Execution on this computer to Never allow on each desktop.",
